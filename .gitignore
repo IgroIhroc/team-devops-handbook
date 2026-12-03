@@ -1,0 +1,9 @@
+*.tar.gz
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+*.exe
+*.out
+build/
