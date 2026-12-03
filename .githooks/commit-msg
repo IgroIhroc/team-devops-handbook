@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+
+subject=
+IFS= read -r subject < "$1" || [ -n "$subject" ]
+exec sh scripts/check-commit-subject.sh "$subject"
