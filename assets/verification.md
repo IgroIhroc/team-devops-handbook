@@ -33,3 +33,14 @@
 ## Приклад tar
 
 `tar -tzf sample.tar.gz` показав `note.txt`. Після розпакування `cmp` підтвердив однаковий вміст. Перегляд відсутнього архіву повернув код `2` у перевіреному оточенні.
+
+## Перейменування клону й push
+
+Тимчасовий клон перейменовано з `handbook-original` на `handbook-renamed`. До й після перейменування `git remote -v` показав той самий `origin`.
+
+~~~text
+origin  https://github.com/IgroIhroc/team-devops-handbook.git (fetch)
+origin  https://github.com/IgroIhroc/team-devops-handbook.git (push)
+~~~
+
+З перейменованого клону виконано `git push origin feature/illia-shell-indent-alternative`. `git ls-remote` підтвердив коміт [`6a941a3`](https://github.com/IgroIhroc/team-devops-handbook/commit/6a941a34f420969472e2bb42194f4ca8b82ef983) на віддаленій гілці.
