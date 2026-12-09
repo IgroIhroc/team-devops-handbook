@@ -1,8 +1,10 @@
 # Матеріали для захисту
 
-- [Чинний ruleset `Protect main`](https://github.com/IgroIhroc/team-devops-handbook/rules/28689066). [Скріншот](ruleset-initial.jpg) і [витяг API](ruleset.json) показують початковий стан під час підготовки правок, із вимогою PR і закритих обговорень.
+- [Чинний ruleset `Protect main`](https://github.com/IgroIhroc/team-devops-handbook/rules/28689066). [Скріншот](ruleset.jpg) і [витяг API](ruleset.json) показують вимогу PR, одного схвалення, схвалення від Code Owner для файлів із власником, закритих обговорень і успішної перевірки `Commit conventions`. Для злиття доступний squash.
 - [Успішна перевірка комітів у GitHub Actions після правок](https://github.com/IgroIhroc/team-devops-handbook/actions/runs/48192938885).
-- [Розбір конфлікту й вимірювання відступів у Vim](../docs/conflict.md).
+- [Перевірка PR №2 обов’язковим статусом `Commit conventions`](https://github.com/IgroIhroc/team-devops-handbook/actions/runs/48193979254).
+- [Запуск на `main`, що створив артефакт `changelog`](https://github.com/IgroIhroc/team-devops-handbook/actions/runs/48193778139).
+- [Розбір конфлікту й вимірювання відступів у Vim](../docs/conflict.md). [Вивід Git із конфліктом у PR №3](pr3-conflict.txt).
 
 ## Рецензування
 

@@ -1,0 +1,13 @@
+GitHub pull request: https://github.com/IgroIhroc/team-devops-handbook/pull/3
+GitHub REST API: mergeable=false; mergeable_state=dirty
+PR head: 6a100894d73f3a05f54aca1adfa8bdf1f82a2d64
+Merged main commit: 9e4d472b8bbfefbda6ac8e07bfa3f1e63e69662a
+
+$ git status --short -- .editorconfig
+UU .editorconfig
+
+$ git ls-files -u -- .editorconfig
+System.Object[]
+
+$ git diff --cc -- .editorconfig
+System.Object[]

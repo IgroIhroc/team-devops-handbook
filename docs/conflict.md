@@ -1,6 +1,6 @@
 # Конфлікт у `.editorconfig`
 
-Від спільного коміту `8661656`, де `indent_size = 8`, створено дві гілки одного автора. У [PR №2](https://github.com/IgroIhroc/team-devops-handbook/pull/2) для shell обрано 4 пробіли, у [PR №3](https://github.com/IgroIhroc/team-devops-handbook/pull/3) — 2. Під час локальної репетиції Git повідомив `CONFLICT (content): Merge conflict in .editorconfig`. Той самий конфлікт видно при перевірці через `git merge-tree 8661656 971aab5 7783148`.
+Від спільного коміту `8661656`, де `indent_size = 8`, створено дві гілки одного автора. У [PR №2](https://github.com/IgroIhroc/team-devops-handbook/pull/2) для shell обрано 4 пробіли, у [PR №3](https://github.com/IgroIhroc/team-devops-handbook/pull/3) — 2. Після squash-злиття №2 GitHub позначив №3 як конфліктний. Команда `git merge origin/main` у гілці №3 підтвердила `UU .editorconfig`. [Доказ конфлікту](../assets/pr3-conflict.txt).
 
 ## Помилкове розв'язання
 
@@ -20,7 +20,7 @@ indent_size = 2
 
 ## Правильне розв'язання
 
-Залишили одне правило для `.sh` і `.bash`, щоб обидва розширення використовували однаковий відступ. Чотири пробіли підкреслюють вкладення у shell. Окреме правило для YAML із двома пробілами зберегли.
+Залишили вже перевірену версію з `main`. Одне правило дає `.sh` і `.bash` однаковий відступ у 4 пробіли. Також зберегли 4 пробіли для хука, 2 для YAML і виняток для кінцевих пробілів у Markdown.
 
 ~~~ini
 [*.{sh,bash}]
