@@ -26,20 +26,26 @@ git switch -c feature/illia-readme-template
 
 Застосовуйте той самий формат до заголовка PR. Називайте конкретну зміну, наприклад `docs(tar): explain archive paths`.
 
+Коли треба розв’язати конфлікт після рев’ю, підтягніть `origin/main` через `git fetch origin` і злийте її у feature-гілку командою `git merge origin/main`. Хук і CI пропускають службові merge-коміти. Для відкату використовуйте `git revert --no-commit <sha>`, а потім `git commit -m 'revert(cli): restore previous argument handling'`. Для виправлень після рев’ю створюйте окремий коміт із нормальним повідомленням. GitHub зведе його з рештою змін під час squash-злиття, тому `fixup!` тут не потрібен.
+
 ## Встановлення та перевірка хука
 
 Виконайте в корені клону. На Windows команди можна запускати в Git Bash. Якщо в цьому клоні вже налаштовано інший `core.hooksPath`, перевірте його перед заміною.
 
 ```sh
-git config --local core.hooksPath .githooks
+hooks_dir="$(git rev-parse --path-format=absolute --git-common-dir)/handbook-hooks"
+mkdir -p "$hooks_dir"
+cp .githooks/commit-msg .githooks/check-commit-subject.sh "$hooks_dir/"
+chmod +x "$hooks_dir/commit-msg"
+git config --local core.hooksPath "$hooks_dir"
 git config --local --get core.hooksPath
 ```
 
-Після встановлення Git викликає `.githooks/commit-msg` перед створенням коміту. Файл хука версіонується, але локальне налаштування потрібно повторити в кожному новому клоні. Для перевірки правил без нового коміту виконайте дві команди. Перша поверне `0`, друга — `1`.
+Після встановлення Git викликає копію `commit-msg` із метаданих клону. Вона працює і на старих гілках, у яких ще немає `.githooks`. Повторіть встановлення в кожному новому клоні та після оновлення хука. Для перевірки правил без нового коміту виконайте дві команди. Перша поверне `0`, друга — `1`.
 
 ```sh
-bash scripts/check-commit-subject.sh 'docs(tar): explain archive paths'
-bash scripts/check-commit-subject.sh 'fix2'
+bash .githooks/check-commit-subject.sh 'docs(tar): explain archive paths'
+bash .githooks/check-commit-subject.sh 'fix2'
 ```
 
 GitHub Actions перевіряє заголовок і коміти pull request тим самим скриптом. Після оновлення `main` workflow перевіряє новий коміт і публікує артефакт `changelog` на сторінці запуску. Локально той самий список можна отримати з чинної історії `main`.

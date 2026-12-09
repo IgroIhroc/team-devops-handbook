@@ -1,6 +1,10 @@
 #!/bin/sh
 set -eu
 
+if git rev-parse -q --verify MERGE_HEAD >/dev/null; then
+    exit 0
+fi
+
 subject=
 IFS= read -r subject < "$1" || [ -n "$subject" ]
-exec sh scripts/check-commit-subject.sh "$subject"
+exec sh "$(dirname "$0")/check-commit-subject.sh" "$subject"

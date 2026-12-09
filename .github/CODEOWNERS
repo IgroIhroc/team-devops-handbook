@@ -1,5 +1,6 @@
-/docs/branching.md @IgroIhroc
-/docs/editor-config.md @IgroIhroc
-/docs/readme-template.md @IgroIhroc
-/docs/code-review.md @IgroIhroc
-/docs/conflict.md @IgroIhroc
+# IgroIhroc підтримує розділи. Другий власник може схвалити PR автора.
+/docs/branching.md @IgroIhroc @w1xes
+/docs/editor-config.md @IgroIhroc @w1xes
+/docs/readme-template.md @IgroIhroc @w1xes
+/docs/code-review.md @IgroIhroc @w1xes
+/docs/conflict.md @IgroIhroc @w1xes
