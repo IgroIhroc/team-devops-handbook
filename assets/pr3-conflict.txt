@@ -1,5 +1,5 @@
 GitHub pull request: https://github.com/IgroIhroc/team-devops-handbook/pull/3
-GitHub REST API: mergeable=false; mergeable_state=dirty
+GitHub REST API before resolution: mergeable=false; mergeable_state=dirty
 PR head: 6a100894d73f3a05f54aca1adfa8bdf1f82a2d64
 Merged main commit: 9e4d472b8bbfefbda6ac8e07bfa3f1e63e69662a
 
@@ -7,7 +7,35 @@ $ git status --short -- .editorconfig
 UU .editorconfig
 
 $ git ls-files -u -- .editorconfig
-System.Object[]
+100644 28d92afb0ee5abaa9287be8620d67dbb5f1716a3 1	.editorconfig
+100644 79368bd625cf52c5683e08ccd9c29f0ce4717a25 2	.editorconfig
+100644 c53ae10fd281a0cc51a8b0b00ce458ec04cbe5c9 3	.editorconfig
 
 $ git diff --cc -- .editorconfig
-System.Object[]
+diff --cc .editorconfig
+index 79368bd,c53ae10..0000000
+--- a/.editorconfig
++++ b/.editorconfig
+@@@ -6,6 -6,17 +6,21 @@@ end_of_line = l
+  insert_final_newline = true
+  trim_trailing_whitespace = true
+
+- [*.sh]
++ [*.{sh,bash}]
+  indent_style = space
+++<<<<<<< HEAD
+ +indent_size = 2
+++=======
++ indent_size = 4
++
++ [.githooks/commit-msg]
++ indent_style = space
++ indent_size = 4
++
++ [*.{yml,yaml}]
++ indent_style = space
++ indent_size = 2
++
++ [*.md]
++ trim_trailing_whitespace = false
+++>>>>>>> 9e4d472b8bbfefbda6ac8e07bfa3f1e63e69662a
